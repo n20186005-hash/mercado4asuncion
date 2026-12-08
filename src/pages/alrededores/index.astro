@@ -1,0 +1,28 @@
+---
+import Layout from '../../components/NearbyLayout.astro';
+import { groups, nearbyHref, places } from '../../config/nearby';
+---
+<Layout path="/alrededores" title="Qué visitar cerca del Mercado 4 en Asunción" description="Organizá tu visita a Asunción desde el Mercado 4: elegí el Centro Histórico, la bahía, los parques o una salida a Luque.">
+  <section class="section section--tint">
+    <div class="wrap prose">
+      <h1 class="sec-title">Qué visitar cerca del Mercado 4</h1>
+      <p class="lead">Después de recorrer Pettirossi, elegí un circuito por el centro o un traslado a la bahía, los parques y Luque.</p>
+    </div>
+  </section>
+  {groups.map((group) => (
+    <section class="section">
+      <div class="wrap">
+        <h2 class="sec-title">{group}</h2>
+        <div class="grid grid--2">
+          {places.filter((place) => place.area === group).map((place) => (
+            <article class="card">
+              <h3><a href={nearbyHref(place.slug)}>{place.name}</a></h3>
+              <p>{place.summary}</p>
+              <p>{place.address} · {place.duration}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+</Layout>

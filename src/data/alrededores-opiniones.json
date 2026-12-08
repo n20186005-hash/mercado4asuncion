@@ -1,0 +1,32 @@
+{
+  "panteon": {
+    "rating": 4.7,
+    "count": 4003,
+    "source": "https://www.google.com.py/travel/hotels/entity/CgoI9LSrpJbn3dMMEAE?rp=OAHCAhwiGg0AAA5DEhMIhuHq6Y2tlgMVDhHUAR1nfDal&ts=CAESCgoCCAMKAggDEAAaIAoCGgASGhIUCgcI6g8QChgfEgcI6g8QCxgDGAMyAhAAKgkKBToDVVNEGgA"
+  },
+  "palacio-lopez": {
+    "rating": 4.6,
+    "count": 1105,
+    "source": "https://www.google.com.py/travel/hotels/entity/ChgIreKh5bu3gZfRARoLL2cvMXRjeWdrYm4QAQ?g2lb=4208993%2C4223281%2C4240087%2C4240557%2C4240602&gl=py&gsas=1&hl=es-419&rp=OAE&ts=CAESABogCgIaABIaEhQKBwjlDxACGA8SBwjlDxACGBAYATICEAAqDwoLKAFKAiABOgNQWUcaAA&un=1"
+  },
+  "museo-barro": {
+    "rating": 4.7,
+    "count": 1229,
+    "source": "https://www.google.com.py/travel/hotels/entity/ChkInqS0zeeilu8JGg0vZy8xMWYzbjM5d3BqEAE?ap=MAC6AQZwcmljZXM&rp=OAFIAsICHCIaDQAAcEESEwiIoe6ChreUAxXbTqsCHWT7HdA&ts=CAEaBAoCGgAqBAoAGgA"
+  },
+  "jardin-botanico": {
+    "rating": 4.2,
+    "count": 7889,
+    "source": "https://www.google.com.py/travel/hotels/entity/CgoIucKY0aPKxL8NEAE?ap=MAA&g2lb=4208993%2C4223281%2C4240087%2C4240557%2C4240602&gl=py&gsas=1&hl=es-419&rp=OAFIAg&ts=CAESCgoCCAMKAggDEAAaVwo5EjUyJTB4OTQ1ZGFmNjBjYmY4ZTZjZjoweGU4YmE4NmFmNzg4NDRkNDM6DENhbXBvIEdyYW5kZRoAEhoSFAoHCOoPEAgYBBIHCOoPEAgYBRgBMgIQACoJCgU6A1BZRxoA&un=1"
+  },
+  "manzana-rivera": {
+    "rating": 4.6,
+    "count": 4042,
+    "source": "https://www.google.com.py/travel/hotels/entity/ChYImIv3jdOh4dIrGgovbS8wNDdkdzRyEAQ"
+  },
+  "casa-independencia": {
+    "rating": 4.6,
+    "count": 2113,
+    "source": "https://www.google.com.py/travel/hotels/entity/ChYImae73YqXrOp_GgovbS8wNDE2Z2hxEAQ"
+  }
+}

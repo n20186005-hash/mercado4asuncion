@@ -1,0 +1,60 @@
+---
+import '../styles/global.css';
+import { attraction } from '../config/site';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  photo?: string;
+  photoAlt?: string;
+}
+
+const { title, description, path, photo, photoAlt } = Astro.props;
+const canonical = new URL(path, Astro.site);
+---
+<!doctype html>
+<html lang="es-PY">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.href} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PY" />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {photo && <meta property="og:image" content={new URL(photo, Astro.site).href} />}
+    {photoAlt && <meta property="og:image:alt" content={photoAlt} />}
+    <slot name="head" />
+  </head>
+  <body>
+    <header class="site-header" id="arriba">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Ruta de navegación">
+          <a href="/">Mercado 4</a>
+          <a href="/alrededores">Alrededores</a>
+        </nav>
+      </div>
+    </header>
+    <main id="contenido"><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="site-footer__grid">
+          <div><h4>{attraction.fullName}</h4><p>Guía independiente de turismo y divulgación en Asunción, Paraguay.</p></div>
+          <div>
+            <h4>Guías de visita</h4>
+            <ul><li><a href="/">Mercado 4</a></li><li><a href="/alrededores">Alrededores</a></li><li><a href="/#privacidad">Privacidad y condiciones</a></li></ul>
+          </div>
+          <div>
+            <h4>Enlaces externos</h4>
+            <ul><li><a href={attraction.municipalityUrl}>Municipalidad de Asunción</a></li><li><a href={attraction.govTourismUrl}>SENATUR</a></li></ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
