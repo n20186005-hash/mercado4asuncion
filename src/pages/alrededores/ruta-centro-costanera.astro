@@ -1,0 +1,47 @@
+---
+import Layout from '../../components/NearbyLayout.astro';
+import { centroWalkPath, centroWalkStops as stops } from '../../config/centroWalk';
+
+const title = 'Ruta a pie por el centro histórico y la Costanera de Asunción';
+const description = 'Recorré a pie la Casa de la Independencia, el Panteón, El Cabildo y la Costanera en medio día. Incluye punto de salida, tiempos y una variante corta.';
+const first = stops[0];
+const last = stops[stops.length - 1];
+const params = new URLSearchParams({
+  api: '1', travelmode: 'walking', origin: first.map, destination: last.map,
+  waypoints: stops.slice(1, -1).map(({ map }) => map).join('|'),
+});
+---
+<Layout path={centroWalkPath} title={title} description={description} photo={last.place.photo} photoAlt={last.place.name}>
+  <section class="section section--tint">
+    <div class="wrap prose">
+      <h1 class="sec-title">{title}</h1>
+      <p class="lead">Dedicá entre 2 h 45 min y 3 h 45 min a cuatro paradas, con 25–35 min de caminata entre ellas. Los tiempos son orientativos y el regreso se planifica aparte.</p>
+      <p><strong>Salida</strong> · Esquina de 14 de Mayo y Presidente Franco, frente a la Casa de la Independencia.</p>
+      <p><strong>Llegada</strong> · Paseo peatonal de la avenida Costanera José Asunción Flores, junto a la bahía.</p>
+      <p><a class="btn btn--primary" href={`https://www.google.com/maps/dir/?${params}`}>Abrir el itinerario a pie en Google Maps</a></p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap prose">
+      <h2 class="sec-title">Dónde parar y cuánto tiempo dedicar</h2>
+      <ol>
+        {stops.map(({ place, href, duration, text, next, transfer }) => (
+          <li>
+            <h3><a href={href}>{place.name}</a> · {duration}</h3>
+            <p>{text}</p>
+            {next && <p><strong>Hasta la próxima parada · {transfer} a pie.</strong> {next}</p>}
+          </li>
+        ))}
+      </ol>
+      <h2 class="sec-title">Si solo tenés unas dos horas</h2>
+      <p>Saltá la visita interior de El Cabildo y hacé una pausa de cinco minutos frente a la fachada. Reducí el Panteón a una parada exterior y la caminata junto a la bahía a 25–30 minutos. Conservá la Casa de la Independencia como punto de partida.</p>
+      <h2 class="sec-title">Antes de salir</h2>
+      <p>Revisá los horarios de la Casa de la Independencia y la agenda de El Cabildo antes de fijar la salida. Llevá agua para el tramo abierto de la Costanera. Si volvés al casco histórico, reservá tiempo para la subida o fijá un punto de recogida en la avenida.</p>
+      <p><a href="https://www.asuncion.gov.py/turismo-en-asuncion">Turismo de la Municipalidad de Asunción</a></p>
+    </div>
+  </section>
+</Layout>
+<style>
+  li + li { margin-top: 1.5rem; }
+  h3 { margin-bottom: .4rem; }
+</style>

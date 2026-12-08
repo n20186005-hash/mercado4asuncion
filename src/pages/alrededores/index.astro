@@ -1,4 +1,5 @@
 ---
+import { centroWalkPath } from '../../config/centroWalk';
 import Layout from '../../components/NearbyLayout.astro';
 import { groups, nearbyHref, places } from '../../config/nearby';
 ---
@@ -7,6 +8,7 @@ import { groups, nearbyHref, places } from '../../config/nearby';
     <div class="wrap prose">
       <h1 class="sec-title">Qué visitar cerca del Mercado 4</h1>
       <p class="lead">Después de recorrer Pettirossi, elegí un circuito por el centro o un traslado a la bahía, los parques y Luque.</p>
+      <p><a href={centroWalkPath}>Ruta de medio día a pie por el centro y la Costanera</a></p>
     </div>
   </section>
   {groups.map((group) => (

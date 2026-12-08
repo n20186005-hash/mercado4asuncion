@@ -1,4 +1,5 @@
 ---
+import { centroWalkPath, centroWalkStops } from '../../config/centroWalk';
 import Layout from '../../components/NearbyLayout.astro';
 import { mapQuery, nearbyHref, nearbySource, opinionsConsulted, places } from '../../config/nearby';
 
@@ -15,6 +16,7 @@ const stars = place.review?.rating.toLocaleString('es-PY', { minimumFractionDigi
 const reviewCount = place.review?.count.toLocaleString('es-PY');
 const sameArea = places.filter((other) => other.area === place.area && other.slug !== place.slug);
 const related = (sameArea.length ? sameArea : places.filter((other) => other.slug !== place.slug)).slice(0, 3);
+const walkStop = centroWalkStops.find(({ slug }) => slug === place.slug);
 const faqs = [
   { q: `¿Dónde queda ${place.name}?`, a: `${place.address}, ${locality}, Paraguay.` },
   { q: '¿Cuánto tiempo conviene reservar?', a: `Reservá ${place.duration} para la parada, más el traslado desde Pettirossi.` },
@@ -100,6 +102,17 @@ const breadcrumbs = {
     <div class="wrap prose">
       <h2 class="sec-title">Preguntas frecuentes</h2>
       {faqs.map(({q, a}) => <details><summary>{q}</summary><p>{a}</p></details>)}
+      {walkStop && (
+        <aside aria-label="Ruta a pie por Asunción">
+          <h2 class="sec-title">De la Casa de la Independencia a la Costanera</h2>
+          <p>Esta parada forma parte de la <a href={centroWalkPath}>ruta de medio día por el centro histórico</a>.</p>
+          <ul>
+            {centroWalkStops.filter(({ slug }) => slug !== place.slug).map(({ place, href }) => (
+              <li><a href={href}>{place.name}</a></li>
+            ))}
+          </ul>
+        </aside>
+      )}
       <h2 class="sec-title">Seguí recorriendo Asunción</h2>
       <ul>{related.map((other) => <li><a href={nearbyHref(other.slug)}>{other.name}</a></li>)}</ul>
       <p><a href="/alrededores">Ver todas las guías de los alrededores</a> · <a href={nearbySource}>Guía de turismo municipal</a></p>
