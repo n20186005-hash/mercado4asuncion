@@ -1,20 +1,22 @@
 ---
 import { centroWalkPath, centroWalkStops } from '../../config/centroWalk';
 import Layout from '../../components/NearbyLayout.astro';
-import { mapQuery, nearbyHref, nearbySource, opinionsConsulted, places, stayByArea } from '../../config/nearby';
+import { mapQuery, nearbyHref, nearbySource, places, stayByArea } from '../../config/nearby';
 
 export function getStaticPaths() {
   return places.map((place) => ({ params: { slug: place.slug }, props: { place } }));
 }
 const { place } = Astro.props;
 const query = encodeURIComponent(mapQuery(place));
-const map = `https://www.google.com/maps/search/?api=1&query=${query}`;
-const directions = `https://www.google.com/maps/dir/?api=1&origin=Mercado+Municipal+N%C2%BA+4%2C+Asunci%C3%B3n&destination=${query}`;
-const walkingDirections = `https://www.google.com/maps/dir/?api=1&origin=Mercado+Municipal+N%C2%BA+4%2C+Asunci%C3%B3n&destination=${query}&travelmode=walking`;
+const placeParam = place.mapPlaceId ? encodeURIComponent(place.mapPlaceId) : '';
+const map = `https://www.google.com/maps/search/?api=1&query=${query}${placeParam ? `&query_place_id=${placeParam}` : ''}`;
+const directions = `https://www.google.com/maps/dir/?api=1&origin=Mercado+Municipal+N%C2%BA+4%2C+Asunci%C3%B3n&destination=${query}${placeParam ? `&destination_place_id=${placeParam}` : ''}`;
+const walkingDirections = `${directions}&travelmode=walking`;
 const canonical = new URL(nearbyHref(place.slug), Astro.site);
 const locality = place.area === 'Gran Asunción' ? 'Luque' : 'Asunción';
 const stars = place.review?.rating.toLocaleString('es-PY', { minimumFractionDigits: 1 });
 const reviewCount = place.review?.count.toLocaleString('es-PY');
+const reviewDate = place.review && new Intl.DateTimeFormat('es-PY', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(place.review.checkedAt));
 const sameArea = places.filter((other) => other.area === place.area && other.slug !== place.slug);
 const related = (sameArea.length ? sameArea : places.filter((other) => other.slug !== place.slug)).slice(0, 3);
 const walkStop = centroWalkStops.find(({ slug }) => slug === place.slug);
@@ -23,7 +25,9 @@ const faqs = [
   { q: '¿Cuánto tiempo conviene reservar?', a: `Reservá ${place.duration} para la parada, más el traslado desde Pettirossi.` },
   { q: '¿Por dónde empiezo el recorrido?', a: place.route[0] },
   { q: '¿Desde dónde conviene sacar fotos?', a: place.photoTip },
-  { q: '¿Dónde encuentro las opiniones de visitantes?', a: 'Abrí la ficha del lugar en el enlace de Google Maps de esta guía.' },
+  place.mapPlaceId
+    ? { q: '¿Dónde encuentro las opiniones de visitantes?', a: 'Abrí la ficha del lugar en el enlace de Google Maps de esta guía.' }
+    : { q: '¿Qué referencia uso para buscar el cementerio?', a: 'Usá el pin del barrio Recoleta de Asunción y tomá la avenida Mariscal López como referencia de llegada.' },
   { q: place.notes.question, a: place.notes.answer },
   { q: place.plan.question, a: place.plan.answer },
   { q: '¿Qué condiciones de ingreso debo tener en cuenta?', a: place.access.admission },
@@ -64,7 +68,7 @@ const breadcrumbs = {
       <h1 class="sec-title">{place.name}</h1>
       <p class="lead">{place.plan.tagline}</p>
       <p>{place.kind} · {place.duration}</p>
-      {place.review ? <p>{stars}/5 · {reviewCount} opiniones en Google</p> : <p><a href={map}>Valoración y opiniones en Google Maps</a></p>}
+      {place.review ? <p>{stars}/5 · {reviewCount} opiniones en Google Maps</p> : place.mapPlaceId && <p><a href={map}>Valoración y opiniones en Google Maps</a></p>}
       <p class="hero-visit-hours">{place.access.hours}</p>
       <a class="btn btn--primary" href={map}>Ubicación en Google Maps</a>
       {place.photo && (
@@ -130,9 +134,9 @@ const breadcrumbs = {
     <div class="wrap prose">
       <h2 class="sec-title">Opiniones de visitantes</h2>
       {place.review && (
-        <p><strong>{stars}/5</strong> · {reviewCount} opiniones en la referencia de Google Travel consultada el {opinionsConsulted}. <a href={place.review.source}>Fuente de la valoración</a>.</p>
+        <p><strong>{stars}/5</strong> · {reviewCount} opiniones en Google Maps. Consulta del <time datetime={place.review.checkedAt}>{reviewDate}</time>. <a href={place.review.source}>Fuente de la valoración</a>.</p>
       )}
-      <p><a href={map}>Ver la valoración y las opiniones de {place.name} en Google Maps</a>.</p>
+      <p><a href={map}>{place.mapPlaceId ? `Ver la valoración y las opiniones de ${place.name} en Google Maps` : `Ver la ubicación de ${place.name} en Google Maps`}</a>.</p>
       <h2 class="sub-title">Dirección y mapa</h2>
       <p>{place.address}, {locality}, Paraguay.</p>
       <p><a href={map}>Buscar {place.name} en Google Maps</a></p>

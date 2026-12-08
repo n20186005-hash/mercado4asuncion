@@ -4,12 +4,20 @@ import visitPlan from '../data/alrededores-plan.tsv?raw';
 import accessNotes from '../data/alrededores-acceso.tsv?raw';
 import photos from '../data/alrededores-fotos.json';
 import opinions from '../data/alrededores-opiniones.json';
+import mapListings from '../data/alrededores-mapas.json';
 
 export const nearbySource = 'https://www.asuncion.gov.py/turismo-en-asuncion';
 
 const photoSources: Record<string, string> = photos;
-const reviewSources: Record<string, { rating: number; count: number; source: string }> = opinions;
-export const opinionsConsulted = '8 de diciembre de 2026';
+type ReviewSource = {
+  rating: number;
+  count: number;
+  source: string;
+  checkedAt: string;
+};
+
+const reviewSources: Record<string, ReviewSource | undefined> = opinions;
+const maps: Record<string, { placeId: string } | undefined> = mapListings;
 
 const editorial = new Map(visitNotes.trim().split(/\r?\n/).map((row) => {
   const [slug, history, detail, finish, question, answer] = row.split('|');
@@ -77,6 +85,7 @@ export const places = entries.trim().split(/\r?\n/).map((row) => {
     photoSource,
     photo: photoSource ? `/images/alrededores/${slug}.jpg` : undefined,
     review: reviewSources[slug],
+    mapPlaceId: maps[slug]?.placeId,
     plan, access,
   };
 });
@@ -86,6 +95,8 @@ export const groups = [...new Set(places.map((place) => place.area))];
 export const nearbyHref = (slug: string) => `/alrededores/${slug}`;
 
 export function mapQuery(place: (typeof places)[number]) {
+  // Pin the Asunción cemetery by coordinates because its name returns an inconsistent Maps address.
+  if (place.slug === 'recoleta') return '-25.2927,-57.5894';
   const locality = place.area === 'Gran Asunción' ? 'Luque' : 'Asunción';
   return `${mapNames[place.slug] ?? place.name}, ${locality}, Paraguay`;
 }

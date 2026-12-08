@@ -1,32 +1,188 @@
 {
-  "panteon": {
-    "rating": 4.7,
-    "count": 4003,
-    "source": "https://www.google.com.py/travel/hotels/entity/CgoI9LSrpJbn3dMMEAE?rp=OAHCAhwiGg0AAA5DEhMIhuHq6Y2tlgMVDhHUAR1nfDal&ts=CAESCgoCCAMKAggDEAAaIAoCGgASGhIUCgcI6g8QChgfEgcI6g8QCxgDGAMyAhAAKgkKBToDVVNEGgA"
+  "arte-sacro": {
+    "rating": 4.8,
+    "count": 1070,
+    "source": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sMuseo+de+Arte+Sacro,+Asunci%C3%B3n,+Paraguay!3m1!1sen!5m1!1sen",
+    "checkedAt": "2026-12-08"
   },
-  "palacio-lopez": {
+  "bellas-artes": {
     "rating": 4.6,
-    "count": 1105,
-    "source": "https://www.google.com.py/travel/hotels/entity/ChgIreKh5bu3gZfRARoLL2cvMXRjeWdrYm4QAQ?g2lb=4208993%2C4223281%2C4240087%2C4240557%2C4240602&gl=py&gsas=1&hl=es-419&rp=OAE&ts=CAESABogCgIaABIaEhQKBwjlDxACGA8SBwjlDxACGBAYATICEAAqDwoLKAFKAiABOgNQWUcaAA&un=1"
+    "count": 751,
+    "source": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sMuseo+Nacional+de+Bellas+Artes+de+Asunci%C3%B3n,+Eligio+Ayala+1345,+Asunci%C3%B3n,+Paraguay!3m1!1sen!5m1!1sen",
+    "checkedAt": "2026-12-08"
   },
-  "museo-barro": {
-    "rating": 4.7,
-    "count": 1229,
-    "source": "https://www.google.com.py/travel/hotels/entity/ChkInqS0zeeilu8JGg0vZy8xMWYzbjM5d3BqEAE?ap=MAC6AQZwcmljZXM&rp=OAFIAsICHCIaDQAAcEESEwiIoe6ChreUAxXbTqsCHWT7HdA&ts=CAEaBAoCGgAqBAoAGgA"
-  },
-  "jardin-botanico": {
-    "rating": 4.2,
-    "count": 7889,
-    "source": "https://www.google.com.py/travel/hotels/entity/CgoIucKY0aPKxL8NEAE?ap=MAA&g2lb=4208993%2C4223281%2C4240087%2C4240557%2C4240602&gl=py&gsas=1&hl=es-419&rp=OAFIAg&ts=CAESCgoCCAMKAggDEAAaVwo5EjUyJTB4OTQ1ZGFmNjBjYmY4ZTZjZjoweGU4YmE4NmFmNzg4NDRkNDM6DENhbXBvIEdyYW5kZRoAEhoSFAoHCOoPEAgYBBIHCOoPEAgYBRgBMgIQACoJCgU6A1BZRxoA&un=1"
-  },
-  "manzana-rivera": {
-    "rating": 4.6,
-    "count": 4042,
-    "source": "https://www.google.com.py/travel/hotels/entity/ChYImIv3jdOh4dIrGgovbS8wNDdkdzRyEAQ"
+  "cabildo": {
+    "rating": 4.5,
+    "count": 1225,
+    "source": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sCentro+Cultural+de+la+Rep%C3%BAblica+El+Cabildo,+Asunci%C3%B3n,+Paraguay!3m1!1sen!5m1!1sen",
+    "checkedAt": "2026-12-08"
   },
   "casa-independencia": {
     "rating": 4.6,
-    "count": 2113,
-    "source": "https://www.google.com.py/travel/hotels/entity/ChYImae73YqXrOp_GgovbS8wNDE2Z2hxEAQ"
+    "count": 2141,
+    "source": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sMuseo+Casa+de+la+Independencia,+Asunci%C3%B3n,+Paraguay!3m1!1sen!5m1!1sen",
+    "checkedAt": "2026-12-08"
+  },
+  "catedral-metropolitana": {
+    "rating": 4.6,
+    "count": 1767,
+    "source": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sCatedral+Metropolitana+de+Asunci%C3%B3n,+Asunci%C3%B3n,+Paraguay!3m1!1sen!5m1!1sen",
+    "checkedAt": "2026-12-08"
+  },
+  "cine-canisa": {
+    "rating": 4.5,
+    "count": 122,
+    "source": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sCine+Ca%C3%B1is%C3%A1+Teniente+Mendoza+V%C3%ADa+F%C3%A9rrea+Trinidad,+Asunci%C3%B3n,+Paraguay!3m1!1sen!5m1!1sen",
+    "checkedAt": "2026-12-08"
+  },
+  "costanera": {
+    "rating": 4.4,
+    "count": 14090,
+    "source": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sCostanera+de+Asuncion!3m1!1sen!5m1!1sen",
+    "checkedAt": "2026-12-08"
+  },
+  "defensores-del-chaco": {
+    "rating": 4.4,
+    "count": 9910,
+    "source": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sEstadio+Defensores+del+Chaco,+Asunci%C3%B3n,+Paraguay!3m1!1sen!5m1!1sen",
+    "checkedAt": "2026-12-08"
+  },
+  "encarnacion": {
+    "rating": 4.7,
+    "count": 152,
+    "source": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sParroquia+Nuestra+Se%C3%B1ora+de+la+Encarnaci%C3%B3n,+Asunci%C3%B3n,+Paraguay!3m1!1sen!5m1!1sen",
+    "checkedAt": "2026-12-08"
+  },
+  "escalinata-antequera": {
+    "rating": 4.2,
+    "count": 1171,
+    "source": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sEscalinata+de+Antequera,+Asunci%C3%B3n,+Paraguay!3m1!1sen!5m1!1sen",
+    "checkedAt": "2026-12-08"
+  },
+  "estacion-central": {
+    "rating": 4.5,
+    "count": 107,
+    "source": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sMuseo+de+la+Estaci%C3%B3n+Central+del+Ferrocarril,+Asunci%C3%B3n!3m1!1sen!5m1!1sen",
+    "checkedAt": "2026-12-08"
+  },
+  "iglesia-trinidad": {
+    "rating": 4.6,
+    "count": 1953,
+    "source": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sIglesia+de+la+Sant%C3%ADsima+Trinidad,+Avenida+Sant%C3%ADsimo+Sacramento,+Asunci%C3%B3n,+Paraguay!3m1!1sen!5m1!1sen",
+    "checkedAt": "2026-12-08"
+  },
+  "jardin-botanico": {
+    "rating": 4.2,
+    "count": 7909,
+    "source": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sJard%C3%ADn+Bot%C3%A1nico+de+Asunci%C3%B3n,+Asunci%C3%B3n,+Paraguay!3m1!1sen!5m1!1sen",
+    "checkedAt": "2026-12-08"
+  },
+  "loma-san-jeronimo": {
+    "rating": 4.3,
+    "count": 1304,
+    "source": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sPaseo+Loma+San+Jer%C3%B3nimo+Asunci%C3%B3n!3m1!1sen!5m1!1sen",
+    "checkedAt": "2026-12-08"
+  },
+  "manzana-rivera": {
+    "rating": 4.6,
+    "count": 4069,
+    "source": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sManzana+de+la+Rivera,+Asunci%C3%B3n,+Paraguay!3m1!1sen!5m1!1sen",
+    "checkedAt": "2026-12-08"
+  },
+  "museo-barbero": {
+    "rating": 4.6,
+    "count": 265,
+    "source": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sMuseo+Etnogr%C3%A1fico+Dr.+Andr%C3%A9s+Barbero,+Asunci%C3%B3n,+Paraguay!3m1!1sen!5m1!1sen",
+    "checkedAt": "2026-12-08"
+  },
+  "museo-barro": {
+    "rating": 4.7,
+    "count": 1235,
+    "source": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sMuseo+del+Barro,+Asunci%C3%B3n,+Paraguay!3m1!1sen!5m1!1sen",
+    "checkedAt": "2026-12-08"
+  },
+  "museo-caballero": {
+    "rating": 4.8,
+    "count": 13,
+    "source": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sMuseo+Hist%C3%B3rico+Nacional+General+Bernardino+Caballero+Manuel+Gondra,+Asunci%C3%B3n,+Paraguay!3m1!1sen!5m1!1sen",
+    "checkedAt": "2026-12-08"
+  },
+  "museo-cana": {
+    "rating": 4.9,
+    "count": 39,
+    "source": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sMuseo+de+la+Ca%C3%B1a+Paraguaya+Asuncion!3m1!1sen!5m1!1sen",
+    "checkedAt": "2026-12-08"
+  },
+  "museo-memorias": {
+    "rating": 4.5,
+    "count": 101,
+    "source": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sMuseo+de+las+Memorias+Asuncion!3m1!1sen!5m1!1sen",
+    "checkedAt": "2026-12-08"
+  },
+  "nu-guasu": {
+    "rating": 4.7,
+    "count": 10622,
+    "source": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sParque+%C3%91u+Guasu,+Autopista+Silvio+Pettirossi,+Luque,+Luque,+Paraguay!3m1!1sen!5m1!1sen",
+    "checkedAt": "2026-12-08"
+  },
+  "palacio-lopez": {
+    "rating": 4.6,
+    "count": 1157,
+    "source": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sPalacio+de+L%C3%B3pez,+Asunci%C3%B3n,+Paraguay!3m1!1sen!5m1!1sen",
+    "checkedAt": "2026-12-08"
+  },
+  "panteon": {
+    "rating": 4.7,
+    "count": 4043,
+    "source": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sPante%C3%B3n+Nacional+de+los+H%C3%A9roes,+Asunci%C3%B3n,+Paraguay!3m1!1sen!5m1!1sen",
+    "checkedAt": "2026-12-08"
+  },
+  "parque-carlos-lopez": {
+    "rating": 4.2,
+    "count": 3848,
+    "source": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sParque+Carlos+Antonio+L%C3%B3pez,+Asunci%C3%B3n,+Paraguay!3m1!1sen!5m1!1sen",
+    "checkedAt": "2026-12-08"
+  },
+  "plaza-armas": {
+    "rating": 4.3,
+    "count": 12,
+    "source": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sPlaza+de+Armas+frente+Cabildo+avenida+Rep%C3%BAblica,+Asunci%C3%B3n,+Paraguay!3m1!1sen!5m1!1sen",
+    "checkedAt": "2026-12-08"
+  },
+  "plaza-democracia": {
+    "rating": 4.1,
+    "count": 4926,
+    "source": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sPlaza+de+la+Democracia,+Asunci%C3%B3n,+Paraguay!3m1!1sen!5m1!1sen",
+    "checkedAt": "2026-12-08"
+  },
+  "plaza-infante-rivarola": {
+    "rating": 4.4,
+    "count": 77,
+    "source": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sParque+Plaza+Infante+Rivarola+Asuncion!3m1!1sen!5m1!1sen",
+    "checkedAt": "2026-12-08"
+  },
+  "plaza-italia": {
+    "rating": 4.3,
+    "count": 2808,
+    "source": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sPlaza+Italia,+Asunci%C3%B3n,+Paraguay!3m1!1sen!5m1!1sen",
+    "checkedAt": "2026-12-08"
+  },
+  "plaza-uruguaya": {
+    "rating": 4.2,
+    "count": 8408,
+    "source": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sPlaza+Uruguaya,+Asunci%C3%B3n,+Paraguay!3m1!1sen!5m1!1sen",
+    "checkedAt": "2026-12-08"
+  },
+  "puerto": {
+    "rating": 4.3,
+    "count": 593,
+    "source": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sPuerto+de+Asunci%C3%B3n,+Asunci%C3%B3n,+Paraguay!3m1!1sen!5m1!1sen",
+    "checkedAt": "2026-12-08"
+  },
+  "teatro-municipal": {
+    "rating": 4.7,
+    "count": 4542,
+    "source": "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sTeatro+Municipal+Ignacio+A.+Pane,+Asunci%C3%B3n,+Paraguay!3m1!1sen!5m1!1sen",
+    "checkedAt": "2026-12-08"
   }
 }
