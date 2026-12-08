@@ -23,6 +23,7 @@ const faqs = [
   { q: '¿Por dónde empiezo el recorrido?', a: place.route[0] },
   { q: '¿Desde dónde conviene sacar fotos?', a: place.photoTip },
   { q: '¿Dónde encuentro las opiniones de visitantes?', a: 'Abrí la ficha del lugar en el enlace de Google Maps de esta guía.' },
+  { q: place.notes.question, a: place.notes.answer },
 ];
 const schema = {
   '@context': 'https://schema.org',
@@ -72,14 +73,23 @@ const breadcrumbs = {
   <section class="section">
     <div class="wrap prose">
       <h2 class="sec-title">Sobre {place.name}</h2>
+      <p>{place.management.body}</p>
+      <p>{place.notes.history}</p>
+      <p><a href={place.management.source}>Fuente sobre la gestión</a></p>
+    </div>
+  </section>
+  <section class="section section--tint">
+    <div class="wrap prose">
+      <h2 class="sec-title">Prepará la visita</h2>
       <p>{place.summary}</p>
-      {place.manager && <p><strong>Gestión del lugar</strong> · {place.manager}</p>}
+      <h3>Qué observar</h3>
+      <p>{place.notes.detail}</p>
       <h3>Datos para planificar</h3>
       <dl>
         <dt>Dirección</dt><dd>{place.address}, {locality}</dd>
         <dt>Tipo de visita</dt><dd>{place.kind}</dd>
         <dt>Tiempo recomendado</dt><dd>{place.duration}</dd>
-        <dt>Horarios y entradas</dt><dd>{place.access || 'Consultá la información de visita antes de salir.'} <a href={place.source}>Fuente de información</a>.</dd>
+        <dt>Horarios y entradas</dt><dd>{place.access || 'Consultá la información de visita antes de salir.'} <a href={place.source}>Fuente de información</a>. {place.accessSource && <a href={place.accessSource}>Horarios y condiciones de visita</a>}</dd>
       </dl>
       <h3>Cómo llegar desde el Mercado 4</h3>
       <p>{place.transport}</p>
@@ -88,8 +98,9 @@ const breadcrumbs = {
   </section>
   <section class="section section--tint">
     <div class="wrap prose">
-      <h2 class="sec-title">Recorrido y fotografía</h2>
+      <h2 class="sec-title">Recorrido a pie</h2>
       <ol>{place.route.map((step) => <li>{step}</li>)}</ol>
+      <h3>Dónde sacar fotos</h3>
       <p>{place.photoTip}</p>
       <h3>Opiniones de visitantes</h3>
       {place.review && (
@@ -115,6 +126,9 @@ const breadcrumbs = {
       )}
       <h2 class="sec-title">Seguí recorriendo Asunción</h2>
       <ul>{related.map((other) => <li><a href={nearbyHref(other.slug)}>{other.name}</a></li>)}</ul>
+      <h2 class="sec-title">Dirección y mapa</h2>
+      <p>{place.address}, {locality}, Paraguay.</p>
+      <p><a href={map}>Buscar {place.name} en Google Maps</a></p>
       <p><a href="/alrededores">Ver todas las guías de los alrededores</a> · <a href={nearbySource}>Guía de turismo municipal</a></p>
     </div>
   </section>

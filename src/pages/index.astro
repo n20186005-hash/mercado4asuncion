@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { centroWalkPath, centroWalkStops } from '../config/centroWalk';
 import {
   BASE,
   attraction,
@@ -413,6 +414,14 @@ const breadcrumbTrail = [
                 </article>
               ))
             }
+          </div>
+
+          <div class="prose">
+            <h3>Cuatro paradas del centro a la bahía</h3>
+            <ul>
+              {centroWalkStops.map(({ place, href }) => <li><a href={href}>{place.name}</a></li>)}
+            </ul>
+            <p><a href={centroWalkPath}>Ver la ruta de medio día a pie</a></p>
           </div>
 
           <p style="margin-top:26px">
