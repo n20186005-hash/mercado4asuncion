@@ -1,7 +1,7 @@
 ---
 import { centroWalkPath, centroWalkStops } from '../../config/centroWalk';
 import Layout from '../../components/NearbyLayout.astro';
-import { mapQuery, nearbyHref, nearbySource, opinionsConsulted, places } from '../../config/nearby';
+import { mapQuery, nearbyHref, nearbySource, opinionsConsulted, places, stayByArea } from '../../config/nearby';
 
 export function getStaticPaths() {
   return places.map((place) => ({ params: { slug: place.slug }, props: { place } }));
@@ -10,6 +10,7 @@ const { place } = Astro.props;
 const query = encodeURIComponent(mapQuery(place));
 const map = `https://www.google.com/maps/search/?api=1&query=${query}`;
 const directions = `https://www.google.com/maps/dir/?api=1&origin=Mercado+Municipal+N%C2%BA+4%2C+Asunci%C3%B3n&destination=${query}`;
+const walkingDirections = `https://www.google.com/maps/dir/?api=1&origin=Mercado+Municipal+N%C2%BA+4%2C+Asunci%C3%B3n&destination=${query}&travelmode=walking`;
 const canonical = new URL(nearbyHref(place.slug), Astro.site);
 const locality = place.area === 'Gran Asunción' ? 'Luque' : 'Asunción';
 const stars = place.review?.rating.toLocaleString('es-PY', { minimumFractionDigits: 1 });
@@ -24,6 +25,8 @@ const faqs = [
   { q: '¿Desde dónde conviene sacar fotos?', a: place.photoTip },
   { q: '¿Dónde encuentro las opiniones de visitantes?', a: 'Abrí la ficha del lugar en el enlace de Google Maps de esta guía.' },
   { q: place.notes.question, a: place.notes.answer },
+  { q: place.plan.question, a: place.plan.answer },
+  { q: '¿Qué condiciones de ingreso debo tener en cuenta?', a: place.access.admission },
 ];
 const schema = {
   '@context': 'https://schema.org',
@@ -59,8 +62,10 @@ const breadcrumbs = {
     <div class="wrap">
       <p class="eyebrow">{place.area}</p>
       <h1 class="sec-title">{place.name}</h1>
-      <p class="lead">{place.kind} · {place.duration}</p>
-      {place.review && <p>{stars}/5 · {reviewCount} opiniones en Google</p>}
+      <p class="lead">{place.plan.tagline}</p>
+      <p>{place.kind} · {place.duration}</p>
+      {place.review ? <p>{stars}/5 · {reviewCount} opiniones en Google</p> : <p><a href={map}>Valoración y opiniones en Google Maps</a></p>}
+      <p class="hero-visit-hours">{place.access.hours}</p>
       <a class="btn btn--primary" href={map}>Ubicación en Google Maps</a>
       {place.photo && (
         <figure class="nearby-photo">
@@ -72,7 +77,13 @@ const breadcrumbs = {
   </section>
   <section class="section">
     <div class="wrap prose">
-      <h2 class="sec-title">Sobre {place.name}</h2>
+      <h2 class="sec-title">Explorá {place.name}</h2>
+      <p>{place.summary}</p>
+      <h2 class="sub-title">Consejos para la visita</h2>
+      <p>{place.plan.advice}</p>
+      <h2 class="sub-title">Lo más destacado</h2>
+      <p>{place.notes.detail}</p>
+      <h2 class="sub-title">Sobre {place.name}</h2>
       <p>{place.management.body}</p>
       <p>{place.notes.history}</p>
       <p><a href={place.management.source}>Fuente sobre la gestión</a></p>
@@ -80,33 +91,51 @@ const breadcrumbs = {
   </section>
   <section class="section section--tint">
     <div class="wrap prose">
-      <h2 class="sec-title">Prepará la visita</h2>
-      <p>{place.summary}</p>
-      <h3>Qué observar</h3>
-      <p>{place.notes.detail}</p>
-      <h3>Datos para planificar</h3>
-      <dl>
-        <dt>Dirección</dt><dd>{place.address}, {locality}</dd>
-        <dt>Tipo de visita</dt><dd>{place.kind}</dd>
-        <dt>Tiempo recomendado</dt><dd>{place.duration}</dd>
-        <dt>Horarios y entradas</dt><dd>{place.access || 'Consultá la información de visita antes de salir.'} <a href={place.source}>Fuente de información</a>. {place.accessSource && <a href={place.accessSource}>Horarios y condiciones de visita</a>}</dd>
-      </dl>
-      <h3>Cómo llegar desde el Mercado 4</h3>
+      <h2 class="sec-title">Información básica</h2>
+      <table class="visit-table">
+        <tbody>
+          <tr><th scope="row">Nombre</th><td>{place.name}</td></tr>
+          <tr><th scope="row">Tipo de visita</th><td>{place.kind}</td></tr>
+          <tr><th scope="row">Zona</th><td>{place.area}, {locality}, Paraguay</td></tr>
+          <tr><th scope="row">Dirección</th><td>{place.address}</td></tr>
+          <tr><th scope="row">Tiempo recomendado</th><td>{place.duration}</td></tr>
+          {place.review && <tr><th scope="row">Valoración de Google</th><td>{stars}/5 · {reviewCount} opiniones</td></tr>}
+        </tbody>
+      </table>
+      <h2 class="sub-title">Horario de visita</h2>
+      <p>{place.access.hours}</p>
+      <h2 class="sub-title">Entradas y costos</h2>
+      <p>{place.access.admission}</p>
+      <p><a href={place.access.source ?? place.source}>Horarios y condiciones de visita</a>{place.access.source && place.access.source !== place.source && <> · <a href={place.source}>Más información del lugar</a></>}</p>
+      <h2 class="sub-title">Cómo llegar desde el Mercado 4</h2>
       <p>{place.transport}</p>
-      <p><a href={directions}>Trazar el recorrido desde Mercado 4</a></p>
+      <p><a href={directions}>Trazar el recorrido desde Mercado 4</a>{place.area !== 'Gran Asunción' && <> · <a href={walkingDirections}>Ver el camino a pie</a></>}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap prose">
+      <h2 class="sec-title">La experiencia en el lugar</h2>
+      <p>{place.plan.experience}</p>
+      <h2 class="sub-title">Recorrido recomendado</h2>
+      <ol class="visit-steps">{place.route.map((step) => <li>{step}</li>)}</ol>
+      <h2 class="sub-title">Antes y durante la visita</h2>
+      <p>{place.plan.courtesy}</p>
+      <h2 class="sub-title">Dónde sacar fotos</h2>
+      <p>{place.photoTip}</p>
+      <h2 class="sub-title">Dónde alojarte para este itinerario</h2>
+      <p>{stayByArea[place.area]}</p>
     </div>
   </section>
   <section class="section section--tint">
     <div class="wrap prose">
-      <h2 class="sec-title">Recorrido a pie</h2>
-      <ol>{place.route.map((step) => <li>{step}</li>)}</ol>
-      <h3>Dónde sacar fotos</h3>
-      <p>{place.photoTip}</p>
-      <h3>Opiniones de visitantes</h3>
+      <h2 class="sec-title">Opiniones de visitantes</h2>
       {place.review && (
         <p><strong>{stars}/5</strong> · {reviewCount} opiniones en la referencia de Google Travel consultada el {opinionsConsulted}. <a href={place.review.source}>Fuente de la valoración</a>.</p>
       )}
       <p><a href={map}>Ver la valoración y las opiniones de {place.name} en Google Maps</a>.</p>
+      <h2 class="sub-title">Dirección y mapa</h2>
+      <p>{place.address}, {locality}, Paraguay.</p>
+      <p><a href={map}>Buscar {place.name} en Google Maps</a></p>
     </div>
   </section>
   <section class="section">
@@ -126,9 +155,6 @@ const breadcrumbs = {
       )}
       <h2 class="sec-title">Seguí recorriendo Asunción</h2>
       <ul>{related.map((other) => <li><a href={nearbyHref(other.slug)}>{other.name}</a></li>)}</ul>
-      <h2 class="sec-title">Dirección y mapa</h2>
-      <p>{place.address}, {locality}, Paraguay.</p>
-      <p><a href={map}>Buscar {place.name} en Google Maps</a></p>
       <p><a href="/alrededores">Ver todas las guías de los alrededores</a> · <a href={nearbySource}>Guía de turismo municipal</a></p>
     </div>
   </section>
@@ -137,8 +163,11 @@ const breadcrumbs = {
   .nearby-photo { margin: 1.5rem 0 0; }
   .nearby-photo img { width: 100%; max-height: 480px; aspect-ratio: 16/9; object-fit: cover; border-radius: 12px; }
   .nearby-photo figcaption { margin-top: .5rem; }
-  dt { font-weight: 700; }
-  dd { margin: 0 0 .65rem; }
+  .hero-visit-hours { margin-block: .75rem; max-width: 62ch; }
+  .visit-table { border-collapse: collapse; width: 100%; }
+  .visit-table th, .visit-table td { padding: .6rem .5rem; border-bottom: 1px solid var(--line, #ddd); text-align: left; vertical-align: top; }
+  .visit-table th { width: 36%; }
+  .visit-steps li + li { margin-top: .6rem; }
   details { margin-bottom: .75rem; }
   summary { cursor: pointer; }
   h3 { margin-top: 1.25rem; }

@@ -1,5 +1,7 @@
 import entries from '../data/alrededores.tsv?raw';
 import visitNotes from '../data/alrededores-visita.tsv?raw';
+import visitPlan from '../data/alrededores-plan.tsv?raw';
+import accessNotes from '../data/alrededores-acceso.tsv?raw';
 import photos from '../data/alrededores-fotos.json';
 import opinions from '../data/alrededores-opiniones.json';
 
@@ -41,31 +43,31 @@ const mapNames: Record<string, string> = {
   'iglesia-trinidad': 'Iglesia de la Santísima Trinidad, Santísimo Sacramento, barrio Trinidad',
 };
 
-const accessByPlace: Record<string, string> = {
-  'bellas-artes': 'La Secretaría Nacional de Cultura publica de martes a viernes de 9:00 a 19:00 y los sábados de 9:00 a 20:00. Entrada gratuita.',
-  'museo-caballero': 'La Secretaría Nacional de Cultura publica de martes a viernes de 8:00 a 14:00 y los sábados de 9:00 a 17:00. Entrada gratuita.',
-  'museo-barro': 'De martes a sábado de 14:00 a 20:00. Entrada de 50.000 guaraníes de martes a jueves; viernes y sábados, acceso gratuito. El Gabinete del Cabichuí requiere cita.',
-  'arte-sacro': 'Visit Paraguay indica viernes y sábados de 9:00 a 18:00. Consultá la tarifa con el museo al (021) 497 781.',
-  'casa-independencia': 'Entrada libre. La Secretaría Nacional de Cultura publica de lunes a viernes de 7:30 a 16:30 y sábados de 8:00 a 21:00; revisá su agenda en feriados.',
-  'museo-barbero': 'El museo y la biblioteca abren de lunes a viernes de 8:00 a 17:00. Para grupos, agendá al (021) 441 696.',
-  'palacio-lopez': 'El recorrido propuesto es por el exterior. Para entrar, consultá las convocatorias de Presidencia.',
-  'cine-canisa': 'Parada exterior durante un paseo por el barrio Trinidad.',
-  'costanera': 'Paseo en el espacio público junto a la bahía.',
-  'loma-san-jeronimo': 'Paseo por calles públicas. Consultá por separado los horarios de los comercios.',
-  'teatro-municipal': 'Consultá la cartelera para ver la hora, el precio y la modalidad de reserva de cada función.',
-  'defensores-del-chaco': 'Para un partido, consultá horario, precio, sector y puerta en el anuncio de la organización.',
-};
+const plans = new Map(visitPlan.trim().split(/\r?\n/).map((row) => {
+  const [slug, tagline, advice, courtesy, question, answer, experience] = row.split('|');
+  return [slug, { tagline, advice, courtesy, question, answer, experience }] as const;
+}));
 
-const accessSources: Record<string, string> = {
-  'arte-sacro': 'https://visitparaguay.travel/places/museo-de-arte-sacro',
-  'museo-barro': 'https://www.museodelbarro.org/contacto/como-llegar',
+const admissions = new Map(accessNotes.trim().split(/\r?\n/).map((row) => {
+  const [slug, hours, admission, source] = row.split('|');
+  return [slug, { hours, admission, source }] as const;
+}));
+
+export const stayByArea: Record<string, string> = {
+  'Centro Histórico': 'Buscá alojamiento cerca del corredor de Palma si organizás varias paradas a pie. Si volvés desde la Costanera, reservá un traslado o dejá margen para la subida hacia el centro.',
+  'Bahía y puerto': 'Para combinar la ribera con los museos, usá el Centro Histórico como base. Elegí el traslado de vuelta desde la avenida o el acceso público donde termine tu paseo.',
+  'Pettirossi y alrededores': 'Elegí el Centro Histórico si vas a combinar varios museos y la Costanera; para una primera parada temprano en el Mercado 4, priorizá la llegada a Pettirossi y planificá aparte el traslado al museo.',
+  'Parques y barrios': 'Elegí la base según tu recorrido. El Centro Histórico sirve si esta visita acompaña un paseo por el casco antiguo; quedarte cerca del barrio te conviene si tenés un evento o varias paradas en la misma zona.',
+  'Gran Asunción': 'Si tu plan se concentra en Luque, elegí alojamiento cerca de ese itinerario. Si combinás con museos del Centro Histórico, quedate en Asunción y organizá la ida y vuelta al parque en vehículo.',
 };
 
 export const places = entries.trim().split(/\r?\n/).map((row) => {
   const [slug, name, area, address, kind, manager, source, summary, visit, photoTip, duration, transport] = row.split('|');
   const photoSource = photoSources[slug];
   const notes = editorial.get(slug);
-  if (!notes) throw new Error(`Falta la guía de visita de ${slug}`);
+  const plan = plans.get(slug);
+  const access = admissions.get(slug);
+  if (!notes || !plan || !access) throw new Error(`Falta la guía de visita de ${slug}`);
   const management = managementByPlace[slug] ?? { body: `Gestión del lugar · ${manager.trim()}.`, source };
   return {
     slug, name, area, address, kind, manager: manager.trim(), source, summary,
@@ -75,8 +77,7 @@ export const places = entries.trim().split(/\r?\n/).map((row) => {
     photoSource,
     photo: photoSource ? `/images/alrededores/${slug}.jpg` : undefined,
     review: reviewSources[slug],
-    access: accessByPlace[slug],
-    accessSource: accessSources[slug],
+    plan, access,
   };
 });
 
