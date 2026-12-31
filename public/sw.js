@@ -33,6 +33,24 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
+  const mapPath = '/alrededores/asuncion-travel-map';
+  if ([mapPath, mapPath + '/', mapPath + '.html', mapPath + '/index.html'].includes(url.pathname)) {
+    event.respondWith(
+      fetch(request, { cache: 'no-store' }).catch(() =>
+        new Response('El mapa de Asunción no está disponible sin conexión.', {
+          status: 503,
+          headers: {
+            'Content-Type': 'text/plain; charset=utf-8',
+            'Content-Language': 'es-PY',
+            'Cache-Control': 'no-store',
+            'X-Robots-Tag': 'noindex',
+          },
+        })
+      )
+    );
+    return;
+  }
+
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)

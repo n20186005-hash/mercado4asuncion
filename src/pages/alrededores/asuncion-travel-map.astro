@@ -1,0 +1,281 @@
+---
+const canonical = new URL('/alrededores/asuncion-travel-map', Astro.site).href;
+const title = 'Mapa de Asunción con 5 rutas desde el Mercado 4';
+const description = 'Elegí entre 16 paradas en Asunción y Areguá. Compará paseos a pie, traslados, visitas con niños y tiempos de regreso al Mercado 4.';
+---
+<!doctype html>
+<html lang="es-PY">
+<head>
+    <meta name="google-adsense-account" content="ca-pub-9279583389810634" />
+    <template data-adsense-disabled><script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9279583389810634" crossorigin="anonymous"></script></template>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <link rel="canonical" href={canonical} />
+  <meta name="description" content={description} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:type" content="article" />
+  <link rel="icon" href="/favicon.svg" />
+  <style is:global>
+    * { box-sizing:border-box }
+    body { margin:0; color:#17201b; background:#fdf7ed; font:17px/1.58 system-ui,sans-serif }
+    header { background:#16241d; padding:14px 0 }
+    header a { color:white }
+    main, header div { width:min(100% - 32px,1040px); margin:auto }
+    header div { display:flex; flex-wrap:wrap; gap:8px 24px }
+    a { color:#822f11; text-underline-offset:4px }
+    a:hover { text-decoration-thickness:3px }
+    :focus-visible { outline:3px solid #007588; outline-offset:4px; box-shadow:0 0 0 4px white }
+    [id] { scroll-margin-top:18px }
+    h1,h2,h3 { font-family:Georgia,serif; line-height:1.12; text-wrap:balance }
+    h1 { font-size:clamp(34px,6vw,64px); max-width:22ch; margin:36px 0 16px }
+    h2 { font-size:clamp(28px,4vw,40px); margin:14px 0 }
+    h3 { font-size:23px; margin:0 }
+    p { max-width:68ch; margin:10px 0 18px }
+    figure { margin:0; background:#f3e7d5; border-radius:18px; overflow:hidden }
+    svg { width:100%; display:block; max-height:510px }
+    text { font:bold 16px system-ui; fill:#16241d }
+    figcaption { padding:12px 16px; font-size:16px }
+    .atlas { display:grid; gap:20px; align-items:center }
+    nav a { display:grid; grid-template-columns:38px 1fr; gap:12px; padding:12px 4px; border-bottom:1px solid #decdb7; color:#17201b; text-decoration:none }
+    nav strong { display:block; color:var(--tone); text-decoration:underline }
+    nav b,li::before { display:grid; place-items:center; background:var(--tone); color:white; width:36px; height:36px; border-radius:50%; font:bold 17px system-ui }
+    .a { --tone:#983611 } .b { --tone:#246142 } .c { --tone:#115984 }
+    .d { --tone:#643885 } .e { --tone:#855000 }
+    section { margin:44px auto; border-top:3px solid var(--tone,#16241d); padding-top:18px }
+    section:target { border-top-width:6px }
+    .tag { color:var(--tone); font-weight:750 }
+    ol { padding:0; list-style:none; counter-reset:stop; margin:26px 0 }
+    li { counter-increment:stop; position:relative; padding:4px 0 24px 48px }
+    li::before { content:counter(stop); position:absolute; left:0; top:0 }
+    li:not(:last-child)::after { content:""; position:absolute; left:17px; top:38px; bottom:2px; border-left:3px dashed var(--tone) }
+    li b { display:block; margin:10px 0 5px; color:var(--tone); font-size:16px }
+    li p { margin:0 }
+    .sequence { font-weight:650; color:var(--tone); font-size:16px; line-height:1.85 }
+    aside { background:#f3e7d5; padding:16px; border-radius:12px; margin-bottom:16px }
+    dt { font-weight:750; margin-top:20px } dd { margin:6px 0 0 }
+    @media(min-width:780px) {
+      .atlas { grid-template-columns:1fr 1fr }
+      section { display:grid; grid-template-columns:1fr 1.6fr; gap:32px }
+      ol,dl { margin:0 }
+    }
+  </style>
+</head>
+<body>
+<header><div><a href="/">Mercado 4</a><a href="/alrededores">Guía de alrededores</a></div></header>
+<main>
+  <h1>Mapa de Asunción con 5 rutas desde el Mercado 4</h1>
+  <p>Si terminás las compras en Pettirossi y te quedan tres horas, elegí los patios del centro. Para ver la bahía, guardá la última parte de la tarde. Con chicos podés recortar el paseo a una plaza y una estación. El recorrido hasta el Botánico y la salida a Areguá piden más tiempo en vehículo.</p>
+  <div class="atlas" id="mapa" tabindex="-1">
+    <figure>
+      <svg viewBox="0 0 280 304" role="img" aria-labelledby="titulo plano">
+        <title id="titulo">Asunción y su entorno, norte arriba</title>
+        <desc id="plano">La bahía y el centro quedan al noroeste del Mercado 4. Desde Sajonia, al oeste, la ruta verde va hacia Trinidad al noreste. Areguá está al este, junto al lago Ypacaraí.</desc>
+        <rect width="280" height="304" fill="#fffaf0"/>
+        <path fill="#bedfe7" d="M0 0H180Q114 14 102 42Q78 87 43 68Q23 56 20 91L0 162Z"/>
+        <path fill="#bedfe7" d="M280 184Q248 204 266 231T280 276Z"/>
+        <path fill="#d9e8cc" d="M160 23q32-19 54 9l-14 22-35-4ZM8 179l34-6 12 24-33 9Z"/>
+        <g stroke="#ede2cf" fill="none" stroke-width="6">
+          <path d="M18 141L112 76 208 179M12 169L103 113 193 207M45 80L151 201M41 229L228 75"/>
+        </g>
+        <g fill="none" stroke-width="4" stroke-dasharray="6 4">
+          <path stroke="#983611" d="M91 125L62 95 68 84"/>
+          <path stroke="#246142" d="M30 190L77 159Q142 146 184 40"/>
+          <path stroke="#115984" d="M22 115L33 85 95 68"/>
+          <path stroke="#643885" d="M146 144L103 119 107 110"/>
+          <path stroke="#855000" d="M122 190Q176 192 239 229L254 217"/>
+        </g>
+        <g text-anchor="middle">
+          <text x="60" y="32">Bahía</text><text x="191" y="22">Trinidad</text>
+          <text x="264" y="28">N</text><path d="M264 34l-7 21 7-4 7 4Z" fill="#16241d"/>
+          <text x="42" y="142">Centro</text><text x="41" y="227">Sajonia</text>
+          <text x="125" y="174">Mercado 4</text><circle cx="122" cy="190" r="6" fill="#16241d"/>
+          <text x="202" y="255">Areguá</text><text x="202" y="282">Lago Ypacaraí</text>
+          <circle cx="79" cy="105" r="15" fill="#983611"/><text x="79" y="111" style="fill:white">A</text>
+          <circle cx="184" cy="40" r="15" fill="#246142"/><text x="184" y="46" style="fill:white">B</text>
+          <circle cx="34" cy="85" r="15" fill="#115984"/><text x="34" y="91" style="fill:white">C</text>
+          <circle cx="118" cy="123" r="15" fill="#643885"/><text x="118" y="129" style="fill:white">D</text>
+          <circle cx="239" cy="229" r="15" fill="#855000"/><text x="239" y="235" style="fill:white">E</text>
+        </g>
+      </svg>
+      <figcaption>Esquema por zonas, sin escala. Las líneas indican el sentido general de cada paseo. Para ubicar las entradas, abrí las fichas de las paradas.</figcaption>
+    </figure>
+    <nav aria-label="Elegí una de las cinco rutas">
+      <a class="a" href="#cultura"><b>A</b><span><strong>Patios y fachadas</strong>Centro · 2½–3½ h</span></a>
+      <a class="b" href="#verde"><b>B</b><span><strong>Árboles de la ciudad</strong>Sajonia a Trinidad · 4–5½ h</span></a>
+      <a class="c" href="#bahia"><b>C</b><span><strong>De la loma a la bahía</strong>Puerto y Costanera · 3–4½ h</span></a>
+      <a class="d" href="#familia"><b>D</b><span><strong>Cuadros y trenes en familia</strong>Eligio Ayala · 2½–3½ h</span></a>
+      <a class="e" href="#campo"><b>E</b><span><strong>Barro y frutillas</strong>Areguá · 5–8 h</span></a>
+    </nav>
+  </div>
+  <p>Calculá desde el Mercado 4 y de vuelta al mismo punto. Los márgenes incluyen pausas y espera corta del vehículo. Son estimaciones para taxi o auto fuera de hora pico y caminatas tranquilas por cuadras del centro. Revisá el tránsito antes de elegir la salida larga.</p>
+  <p>¿Preferís una sola caminata desde la Casa de la Independencia hasta el agua? Seguí la <a href="/alrededores/ruta-centro-costanera">ruta de medio día por el centro y la Costanera</a>.</p>
+  <section id="cultura" class="a" tabindex="-1">
+    <div>
+      <span class="tag">RUTA A</span>
+      <h2>Patios y fachadas</h2>
+      <p>Para quienes disfrutan mirando edificios. Dedicá una mañana al cambio de escala entre una sala de espectáculos, la sede presidencial y las casas de Ayolas.</p>
+      <p class="sequence">Teatro → Palacio → Manzana</p>
+      <aside>Si te interesa una exposición, consultá la <a href="https://cultura.asuncion.gov.py/manzana">programación de la Manzana</a> antes de salir. Para una función, comprá la entrada aparte y sumá su duración.</aside>
+      <a href="#mapa">Volver al mapa</a>
+    </div>
+    <ol aria-label="Paradas de la ruta A">
+      <li>
+        <h3><a href="/alrededores/teatro-municipal">Teatro Municipal Ignacio A. Pane</a></h3>
+        <b>Auto 15–25 min · visita 15 min</b>
+        <p>Bajá en Presidente Franco y Chile. Desde la vereda de enfrente buscá cómo el frente del teatro dobla la esquina. La mirada exterior es libre.</p>
+      </li>
+      <li>
+        <h3><a href="/alrededores/palacio-lopez">Palacio de López</a></h3>
+        <b>A pie 10–15 min · visita 15–20 min</b>
+        <p>Seguí por Presidente Franco hacia Ayolas y acercate a El Paraguayo Independiente. Mirá la torre desde el perímetro público permitido, sin entrada. Si hay un corte, seguí a la Manzana sin buscar otra puerta.</p>
+      </li>
+      <li>
+        <h3><a href="/alrededores/manzana-rivera">Manzana de la Rivera</a></h3>
+        <b>A pie 3–5 min · visita 45–65 min</b>
+        <p>Entrá por Ayolas 129. Desde el patio, compará la altura de las galerías con la del Palacio. Preguntá qué salas están abiertas y si la muestra requiere inscripción o pago. Para volver desde Ayolas, dejá 15–30 min en auto.</p>
+      </li>
+    </ol>
+  </section>
+  <section id="verde" class="b" tabindex="-1">
+    <div>
+      <span class="tag">RUTA B</span>
+      <h2>Tres escalas de verde</h2>
+      <p>Salí temprano de Pettirossi hacia el oeste y avanzá al nordeste. En cada parada elegí un árbol y fijate hasta dónde llega su sombra sobre el suelo.</p>
+      <p class="sequence">Sajonia → Plaza Italia → Botánico</p>
+      <aside>Acordá los traslados antes de salir, especialmente la recogida en Primer Presidente. Si el sol ya está alto, omití la plaza y acortá el circuito. El <a href="https://www.asuncion.gov.py/jbza/el-jardin-botanico-y-zoologico-de-asuncion-invita-a-recuperar-las-tradicionales-jornadas-familiares-con-picnic-y-pena">aviso municipal del Botánico</a> distingue el acceso peatonal del vehicular.</aside>
+      <a href="#mapa">Volver al mapa</a>
+    </div>
+    <ol aria-label="Paradas de la ruta B">
+      <li>
+        <h3><a href="/alrededores/parque-carlos-lopez">Parque Carlos Antonio López</a></h3>
+        <b>Auto 20–35 min · visita 35–45 min</b>
+        <p>Pedí el parque de Sajonia. Empezá por una senda pública bajo las copas y volvé por el borde de un claro para comparar la temperatura. Paseo libre, sin turno.</p>
+      </li>
+      <li>
+        <h3><a href="/alrededores/plaza-italia">Plaza Italia</a></h3>
+        <b>Auto 10–20 min · visita 15–20 min</b>
+        <p>Bajá en Jejuí y 14 de Mayo. Mirá dónde termina la sombra sobre la vereda y dónde empieza el pavimento expuesto. Podés recorrer el borde público sin entrada.</p>
+      </li>
+      <li>
+        <h3><a href="/alrededores/jardin-botanico">Jardín Botánico</a></h3>
+        <b>Auto 25–45 min · visita 60–80 min</b>
+        <p>Entrá a pie por el sector de Primer Presidente, en Trinidad. Elegí una avenida arbolada y girá a mitad del tiempo disponible. El paseo peatonal es gratuito. Consultá tarifas de vehículos y recintos aparte. Volvé en auto en unos 25–45 min.</p>
+      </li>
+    </ol>
+  </section>
+  <section id="bahia" class="c" tabindex="-1">
+    <div>
+      <span class="tag">RUTA C</span>
+      <h2>De la loma a la bahía</h2>
+      <p>En esta capital de interior, el horizonte de agua lo pone el río Paraguay. Para hacer fotos con luz lateral, calculá la salida hacia atrás desde la puesta del sol.</p>
+      <p class="sequence">Loma → Puerto → Costanera</p>
+      <aside>No hace falta embarcar. Reservá el regreso con un punto de encuentro del lado de la avenida. Con escaleras mojadas o movilidad reducida, empezá directamente en el Puerto.</aside>
+      <a href="#mapa">Volver al mapa</a>
+    </div>
+    <ol aria-label="Paradas de la ruta C">
+      <li>
+        <h3><a href="/alrededores/loma-san-jeronimo">Loma San Jerónimo</a></h3>
+        <b>Auto 20–35 min · visita 25–35 min</b>
+        <p>Empezá con luz de día en Piravevé. Elegí una calle pública corta, sin entrada, y volvé al mismo punto. Pedí permiso para retratar a vecinos y dejá libres las puertas.</p>
+      </li>
+      <li>
+        <h3><a href="/alrededores/puerto">Puerto de Asunción</a></h3>
+        <b>Auto 5–15 min · visita 25–35 min</b>
+        <p>Pedí la explanada pública del Puerto. Buscá la línea de los galpones antes de mirar al agua. El paseo exterior no exige reservar una actividad. Respetá los sectores operativos cerrados.</p>
+      </li>
+      <li>
+        <h3><a href="/alrededores/costanera">Costanera de Asunción</a></h3>
+        <b>Auto 10–20 min · visita 35–50 min</b>
+        <p>Elegí un acceso habilitado en la avenida José Asunción Flores. En el paseo peatonal libre, caminá hacia la bahía y regresá por el mismo tramo antes de perder la luz. Prevé 20–35 min en auto al mercado.</p>
+      </li>
+    </ol>
+  </section>
+  <section id="familia" class="d" tabindex="-1">
+    <div>
+      <span class="tag">RUTA D</span>
+      <h2>Cuadros y trenes en familia</h2>
+      <p>Una mañana de martes a viernes permite empezar bajo techo y terminar al aire libre. Proponeles a los chicos que busquen ruedas, animales o edificios que después puedan reconocer en la calle.</p>
+      <p class="sequence">Bellas Artes → Plaza Uruguaya → Estación</p>
+      <aside>La <a href="https://cultura.gov.py/museos/museo-nacional-de-bellas-artes/">Secretaría Nacional de Cultura</a> indica apertura desde las 9 entre semana de martes a viernes. Si quieren ver el andén, coordiná antes con la estación y consultá el precio en su ficha.</aside>
+      <a href="#mapa">Volver al mapa</a>
+    </div>
+    <ol aria-label="Paradas de la ruta D">
+      <li>
+        <h3><a href="/alrededores/bellas-artes">Museo Nacional de Bellas Artes</a></h3>
+        <b>Auto 10–20 min · visita 40–50 min</b>
+        <p>Empezá en Eligio Ayala 1345. La entrada es gratuita. Dejá que cada chico elija un solo cuadro y describa un detalle para que los demás lo encuentren.</p>
+      </li>
+      <li>
+        <h3><a href="/alrededores/plaza-uruguaya">Plaza Uruguaya</a></h3>
+        <b>A pie 15–25 min · pausa 15–25 min</b>
+        <p>Seguí por Eligio Ayala hacia México. Con calor, hacé ese tramo en auto y dejá 10–15 min. Desde la plaza pública, sin boleto, buscá la estación entre los árboles.</p>
+      </li>
+      <li>
+        <h3><a href="/alrededores/estacion-central">Estación Central del Ferrocarril</a></h3>
+        <b>A pie 3–5 min · visita 15–25 min</b>
+        <p>Cruzá por la senda habilitada con los chicos de la mano. Contá los arcos desde la vereda. Ver la fachada es gratis y no depende del museo ferroviario. Calculá 15–25 min en auto de regreso.</p>
+      </li>
+    </ol>
+  </section>
+  <section id="campo" class="e" tabindex="-1">
+    <div>
+      <span class="tag">RUTA E</span>
+      <h2>Barro y frutillas en Areguá</h2>
+      <p>Para conocer el trabajo de artesanos y productores, salí de mañana hacia <a href="https://visitparaguay.travel/index.php/city/aregua">Areguá, a unos 28 km de Asunción</a>. Dejá una hora para almorzar y llevá una bolsa firme para la cerámica.</p>
+      <p class="sequence">Iglesia → Feria → Expo (en temporada) → Costanera</p>
+      <aside>Pactá ida, espera y vuelta con el conductor. La Expo es estacional. Fuera de fecha pasá de la feria al lago. Si buscás cosechar en una finca, necesitás una invitación o reserva específica del productor.</aside>
+      <a href="#mapa">Volver al mapa</a>
+    </div>
+    <ol aria-label="Paradas de la ruta E">
+      <li>
+        <h3><a href="https://visitparaguay.travel/places/iglesia-virgen-de-la-candelaria">Iglesia de la Candelaria</a></h3>
+        <b>Auto 50–90 min · visita 20–30 min</b>
+        <p>Pedí la iglesia en la loma de Areguá. Desde el exterior público, sin boleto, ubicá el lago Ypacaraí antes de bajar. Guardá silencio si hay misa.</p>
+      </li>
+      <li>
+        <h3><a href="https://www.sicpy.gov.py/generales/?5694=">Feria artesanal del Paseo La Candelaria</a></h3>
+        <b>A pie 10–20 min · visita 35–50 min</b>
+        <p>Bajá por La Candelaria hacia Mariscal Estigarribia. Recorré los puestos de la calle sin reservar. Preguntá cómo se coció una pieza y si sirve para alimentos antes de comprarla.</p>
+      </li>
+      <li>
+        <h3><a href="https://www.cah.gov.py/blog/noticias-1/este-fin-de-semana-se-inicia-la-expo-frutilla-en-aregua-140">Expo Frutilla de Mariscal Estigarribia</a></h3>
+        <b>A pie 5–15 min · visita opcional 25–35 min</b>
+        <p>En julio de 2023 hubo puestos de productores en la doble avenida. Confirmá fechas, ubicación y condiciones de acceso de la edición vigente antes de contar con esta parada. Preguntá por el origen de la fruta y el precio por bandeja.</p>
+      </li>
+      <li>
+        <h3><a href="https://visitparaguay.travel/places/costanera-de-aregua">Costanera de Areguá</a></h3>
+        <b>Auto 10–20 min · visita 25–35 min</b>
+        <p>Desde el eje de Mariscal Estigarribia, pedí la Costanera sobre Hermanas Dominicas. Confirmá apertura y tarifa local antes de bajar. Recorré parte del sendero de 400 metros junto al lago, sin contar con baño ni embarque. Si la Costanera está cerrada, conservá la vista de la iglesia. Reservá 50–90 min para volver en auto a Asunción.</p>
+      </li>
+    </ol>
+  </section>
+  <section>
+    <h2>Antes de salir de Pettirossi</h2>
+    <div>
+      <p>Si vas para la Feria de Reyes, revisá los avisos municipales del día. El <a href="https://www.asuncion.gov.py/policia-municipal/mercado-municipal-no-4-se-prepara-para-la-tradicional-feria-de-reyes-magos-con-un-operativo-especial-de-organizacion-y-seguridad">anuncio del 30 de diciembre de 2026</a> preveía un operativo entre General Aquino y General Santos. La opción de hacer parcialmente peatonal la avenida Pettirossi seguía en estudio. Acordá la subida y la bajada fuera del tramo de la feria, en un lugar habilitado.</p>
+      <p>En verano, si hay calor extremo, <a href="https://dvent.mspbs.gov.py/calor-extremo-como-protegerse/">Salud Pública recomienda evitar el sol entre las 10 y las 17</a>. Llevá agua y sombrero. Pasá la visita al parque a otro día si no llegás a terminar temprano.</p>
+      <p>Para combinar colectivos, revisá con el <a href="https://mopc.gov.py/viceministerios/viceministerio-de-transporte/preguntas-frecuentes/">Viceministerio de Transporte</a> el servicio metropolitano y confirmá dónde cargar la tarjeta antes de subir. Sumá la espera de cada línea a tu plan.</p>
+      <p>Guardá las direcciones sin conexión. Llevá guaraníes en billetes chicos para los puestos y consultá antes si aceptan tarjeta. Si venís del exterior, verificá los documentos de ingreso según tu nacionalidad y guardá una copia del seguro separada del pasaporte.</p>
+      <p>En las aglomeraciones, mantené el bolso cerrado y acordá un punto de reunión. Para <a href="https://www.paraguay.gov.py/estado/poder-ejecutivo/interior">emergencias</a>, llamá al 911 para Policía o al 141 para asistencia médica.</p>
+    </div>
+  </section>
+  <section>
+    <h2>Preguntas frecuentes</h2>
+    <dl>
+      <dt>¿Qué puedo hacer en dos horas desde el Mercado 4?</dt>
+      <dd>Andá directamente a la Manzana de la Rivera. Reservá una hora para los dos traslados y usá el resto para el patio y una sala abierta.</dd>
+      <dt>¿Qué ruta conviene sin auto propio?</dt>
+      <dd>La A concentra las tres paradas en el centro. Llegá en colectivo o taxi y hacé los enlaces a pie. Para la B hay que resolver dos traslados más entre parques.</dd>
+      <dt>¿Vale la pena ir con niños si el museo del tren está cerrado?</dt>
+      <dd>Sí. Desde la Plaza Uruguaya se ve la fachada. Si van por las locomotoras o el andén, confirmá el acceso antes de prometerles esa visita.</dd>
+      <dt>¿Se puede visitar Areguá fuera de la temporada de frutillas?</dt>
+      <dd>Sí. Empezá en la loma, recorré la feria permanente y almorzá antes de acercarte al lago. Para comprar directamente al productor, verificá primero la convocatoria de la Expo.</dd>
+    </dl>
+  </section>
+  <p><a href="#mapa">Volver a las cinco rutas</a></p>
+</main>
+</body>
+</html>
